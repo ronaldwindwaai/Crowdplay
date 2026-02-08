@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #0a0a0a;
+  --background: #f8f9fa;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}
+
+/* Mobile-first card styles */
+.prediction-card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-100 p-4 transition-all hover:shadow-md;
+}
+
+.btn-primary {
+  @apply bg-primary-600 text-white px-6 py-3 rounded-xl font-semibold transition-all hover:bg-primary-700 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 text-gray-700 px-6 py-3 rounded-xl font-semibold transition-all hover:bg-gray-200 active:scale-[0.98];
+}
+
+/* Vote option styles */
+.vote-option {
+  @apply relative overflow-hidden rounded-xl border-2 border-gray-200 p-4 cursor-pointer transition-all hover:border-primary-400;
+}
+
+.vote-option.selected {
+  @apply border-primary-500 bg-primary-50;
+}
+
+.vote-bar {
+  @apply absolute left-0 top-0 bottom-0 bg-primary-100 transition-all duration-500;
+}
+
+/* Bottom navigation */
+.bottom-nav {
+  @apply fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 flex justify-around items-center py-2 px-4 z-50;
+}
+
+.nav-item {
+  @apply flex flex-col items-center gap-1 py-1 px-3 text-gray-500 transition-colors;
+}
+
+.nav-item.active {
+  @apply text-primary-600;
+}
